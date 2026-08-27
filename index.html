@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rusty Razor Marton</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #161412;
+    --bg-raised: #1F1C19;
+    --oak: #A67C4E;
+    --oak-dim: #7D5E3B;
+    --white: #F2EEE7;
+    --white-dim: #B3ACA0;
+    --hairline: rgba(242,238,231,0.12);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--bg); color:var(--white); font-family:'Work Sans', sans-serif; line-height:1.6;}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px;}
+  h1,h2{font-family:'Archivo', sans-serif; font-weight:800; margin:0; letter-spacing:-0.01em; text-transform:uppercase;}
+
+  header{
+    position:sticky; top:0; z-index:20;
+    background:var(--bg); padding:16px 0; border-bottom:1px solid var(--hairline);
+  }
+  .wrap-header{max-width:1040px; margin:0 auto; padding:0 28px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;}
+  .logo-mark{font-family:'Archivo', sans-serif; font-weight:900; font-size:18px; letter-spacing:-0.01em; text-transform:uppercase;}
+  .logo-mark span{color:var(--oak);}
+  .header-actions{display:flex; gap:8px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:7px;
+    padding:11px 18px; border-radius:0; font-weight:700; font-size:13.5px;
+    text-decoration:none; border:1.5px solid var(--white); white-space:nowrap;
+  }
+  .btn-fill{background:var(--white); border-color:var(--white); color:var(--bg);}
+  .btn-brick{background:var(--oak); border-color:var(--oak); color:var(--bg);}
+  .btn-outline{color:var(--white); background:transparent;}
+  .btn-wa{background:#2E7D5B; border-color:#2E7D5B; color:#fff;}
+
+  .status-bar{background:var(--bg-raised); color:var(--white); padding:9px 0; font-size:13.5px; border-bottom:1px solid var(--hairline);}
+  .status-inner{max-width:1040px; margin:0 auto; padding:0 28px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;}
+  .dot{display:inline-block; width:8px; height:8px; border-radius:50%; background:#5C9A6E; margin-right:7px;}
+  .dot.closed{background:var(--oak);}
+  .rating{color:var(--oak); font-weight:700;}
+
+  .gallery{display:grid; grid-template-columns:repeat(3,1fr); gap:2px;}
+  @media (max-width:700px){.gallery{grid-template-columns:1fr; }}
+  .gallery a{display:block; height:220px; overflow:hidden;}
+  .gallery img{width:100%; height:100%; object-fit:cover; display:block; filter:grayscale(0.15) contrast(1.05); transition:transform 0.3s ease;}
+  .gallery a:hover img{transform:scale(1.04);}
+  .gallery-caption{font-size:12px; color:var(--white-dim); margin-top:10px; text-transform:uppercase; letter-spacing:0.1em;}
+
+  .placeholder-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px;}
+  @media (max-width:700px){.placeholder-grid{grid-template-columns:1fr;}}
+  .placeholder-tile{
+    height:220px; border:1.5px dashed var(--white-dim); display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:10px; color:var(--white-dim);
+    background:var(--bg-raised);
+  }
+  .placeholder-tile svg{width:28px; height:28px; opacity:0.6;}
+  .placeholder-tile span{font-size:12.5px; text-align:center; padding:0 20px;}
+  .placeholder-note{font-size:13px; color:var(--white-dim); margin-top:10px;}
+
+  .hero{padding:40px 0 48px;}
+  .hero-grid{display:grid; grid-template-columns: 0.85fr 1.15fr; gap:44px; align-items:center;}
+  @media (max-width:760px){.hero-grid{grid-template-columns:1fr;}}
+  .hero-photo{overflow:hidden; border:1px solid var(--hairline); position:relative;}
+  .hero-photo img{width:100%; display:block; filter:grayscale(0.1) contrast(1.05);}
+  .eyebrow{font-size:12px; text-transform:uppercase; letter-spacing:0.16em; color:var(--oak); font-weight:700; margin-bottom:10px;}
+  .hero-text h1{font-size:clamp(30px,4.2vw,46px); line-height:1.05; color:var(--white);}
+  .hero-text p.lead{max-width:44ch; margin-top:16px; font-size:16px; color:var(--white-dim);}
+  .cta-row{margin-top:24px; display:flex; gap:12px; flex-wrap:wrap;}
+  .trust-row{margin-top:26px; display:flex; gap:22px; flex-wrap:wrap; font-size:13.5px; color:var(--white-dim);}
+  .trust-row div{display:flex; align-items:center; gap:6px;}
+  .trust-row svg{width:16px; height:16px; flex-shrink:0;}
+
+  .band{padding:44px 0; border-top:1px solid var(--hairline);}
+  .band-raised{background:var(--bg-raised);}
+  .section-title{font-size:22px; margin-bottom:22px;}
+
+  .services{display:grid; grid-template-columns:repeat(3,1fr); gap:0; border:1px solid var(--hairline);}
+  @media (max-width:700px){.services{grid-template-columns:1fr;}}
+  .service{padding:20px 18px; border-right:1px solid var(--hairline); border-bottom:1px solid var(--hairline); display:flex; gap:12px; align-items:flex-start;}
+  .service:nth-child(3n){border-right:none;}
+  .service svg{width:20px; height:20px; flex-shrink:0; color:var(--oak); margin-top:2px;}
+  .service b{display:block; font-size:15px; margin-bottom:3px; color:var(--white); text-transform:none; font-family:'Work Sans',sans-serif; font-weight:600;}
+  .service span{font-size:13px; color:var(--white-dim);}
+
+  .quotes{display:grid; grid-template-columns:repeat(2,1fr); gap:20px;}
+  @media (max-width:700px){.quotes{grid-template-columns:1fr;}}
+  .quote{border-left:2px solid var(--oak); padding-left:18px;}
+  .quote p{margin:0 0 8px; font-size:16px; font-style:italic; color:var(--white);}
+  .quote span{font-size:12px; text-transform:uppercase; letter-spacing:0.08em; color:var(--white-dim);}
+
+  .loc-grid{display:grid; grid-template-columns:1.1fr 1fr; gap:32px;}
+  @media (max-width:760px){.loc-grid{grid-template-columns:1fr;}}
+  .addr{font-size:15px; color:var(--white-dim); margin-bottom:16px;}
+  .addr strong{display:block; color:var(--white); font-size:18px; margin-bottom:3px; font-family:'Archivo',sans-serif; text-transform:uppercase; font-weight:800;}
+  table{width:100%; border-collapse:collapse; font-size:14px;}
+  td{padding:8px 0; border-bottom:1px solid var(--hairline); color:var(--white-dim);}
+  tr.today td{color:var(--oak); font-weight:700;}
+  td:last-child{text-align:right;}
+
+  footer{background:var(--oak); color:var(--bg); text-align:center; padding:20px 0; font-size:13px; font-weight:600;}
+  footer a{color:var(--bg); font-weight:800;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap-header">
+    <div class="logo-mark">RUSTY <span>RAZOR</span></div>
+    <div class="header-actions">
+      <a class="btn btn-wa" href="https://wa.me/447583695215" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.5A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.4-1.7-.1-.2 0-.4.1-.5.1-.1.2-.3.4-.4.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.7.7-1 1.4-1 2.4.1 1.2.9 2.4 1 2.5 1.3 2 2.9 3.5 4.8 4.2.7.3 1.2.4 1.7.5.7.1 1.3.1 1.8 0 .5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+        WhatsApp
+      </a>
+      <a class="btn btn-brick" href="tel:+447583695215">Call</a>
+    </div>
+  </div>
+</header>
+
+<div class="status-bar">
+  <div class="status-inner">
+    <div id="status-text"><span class="dot" id="status-dot"></span>checking hours&hellip;</div>
+    <div><span class="rating">4.0&#9733;</span> on Google</div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-photo">
+      <img src="images/shopfront.jpg" alt="Rusty Razor Marton shopfront on Marton Estate Square">
+    </div>
+    <div class="hero-text">
+      <p class="eyebrow">Marton Estate Square, Middlesbrough</p>
+      <h1>Traditional barbering, done properly</h1>
+      <p class="lead">Skin fades, straight razor shaves and hot towel treatments. Walk-ins welcome, no need to book ahead.</p>
+      <div class="cta-row">
+        <a class="btn btn-brick" href="tel:+447583695215">Call 07583 695215</a>
+        <a class="btn btn-outline" href="#location">Get directions</a>
+      </div>
+      <div class="trust-row">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Open today until 6pm</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Marton Estate Square</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>No booking needed</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="band">
+  <div class="wrap">
+    <h2 class="section-title">Inside the shop</h2>
+    <div class="gallery">
+      <a href="#location"><img src="images/interior1.jpg" alt="Styling chairs at Rusty Razor Marton"></a>
+      <a href="#location"><img src="images/interior2.jpg" alt="Barber stations at Rusty Razor Marton"></a>
+      <a href="#location"><img src="images/interior3.jpg" alt="Waiting area at Rusty Razor Marton"></a>
+    </div>
+    <p class="gallery-caption">Rusty Razor, Marton Estate Square</p>
+  </div>
+</div>
+
+<div class="band">
+  <div class="wrap">
+    <h2 class="section-title">Our work</h2>
+    <div class="placeholder-grid">
+      <div class="placeholder-tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="9" cy="11" r="2"/><path d="M3 17l5-4 4 3 3-2 6 4"/></svg>
+        <span>Add a photo of a recent cut</span>
+      </div>
+      <div class="placeholder-tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="9" cy="11" r="2"/><path d="M3 17l5-4 4 3 3-2 6 4"/></svg>
+        <span>Add a photo of a recent cut</span>
+      </div>
+      <div class="placeholder-tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="9" cy="11" r="2"/><path d="M3 17l5-4 4 3 3-2 6 4"/></svg>
+        <span>Add a photo of a recent cut</span>
+      </div>
+    </div>
+    <p class="placeholder-note">Send 3 photos of your work over WhatsApp and these go live in their place.</p>
+  </div>
+</div>
+
+<div class="band">
+  <div class="wrap">
+    <h2 class="section-title">What's on offer</h2>
+    <div class="services">
+      <div class="service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM6 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM20 4L8.5 15.5M14.5 14.5L20 20"/></svg><div><b>Skin fades &amp; cuts</b><span>Sharp, precise fades and classic cuts</span></div></div>
+      <div class="service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l16-16M14 4h6v6"/></svg><div><b>Straight razor shave</b><span>Traditional cut-throat shave, done properly</span></div></div>
+      <div class="service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M4 12a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4M4 12a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4"/></svg><div><b>Hot towel treatment</b><span>Steamed towels before a close shave</span></div></div>
+      <div class="service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c-3 2-4 5-4 8a4 4 0 0 0 8 0c0-3-1-6-4-8z"/></svg><div><b>Beard trim &amp; shape</b><span>Line-ups and shaping to keep it sharp</span></div></div>
+      <div class="service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><div><b>Kids' cuts</b><span>Patient, friendly service</span></div></div>
+      <div class="service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg><div><b>Full works</b><span>Cut, shave and hot towel in one sitting</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="band band-raised">
+  <div class="wrap">
+    <h2 class="section-title">Word on the street</h2>
+    <div class="quotes">
+      <div class="quote"><p>"No rushing here. Every cut gets treated like a craft, not a chore."</p><span>Google review</span></div>
+      <div class="quote"><p>"Genuinely authentic Turkish barbering, and the products they use are the real thing too."</p><span>Google review</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="band" id="location">
+  <div class="wrap loc-grid">
+    <div>
+      <h2 class="section-title">Find us</h2>
+      <div class="addr">
+        <strong>1 Marton Estate Square</strong>
+        Stokesley Rd, Marton-in-Cleveland<br>
+        Middlesbrough, TS7 8DU
+      </div>
+      <a class="btn btn-brick" href="https://www.google.com/maps/search/?api=1&query=Rusty+Razor+1+Marton+Estate+Square+Stokesley+Rd+Middlesbrough+TS7+8DU" target="_blank" rel="noopener">Get directions</a>
+    </div>
+    <div>
+      <h2 class="section-title" style="font-size:18px;">Opening hours</h2>
+      <table id="hours-table">
+        <tr data-day="1"><td>Monday</td><td>9:00 AM – 6:00 PM</td></tr>
+        <tr data-day="2"><td>Tuesday</td><td>9:00 AM – 6:00 PM</td></tr>
+        <tr data-day="3"><td>Wednesday</td><td>9:00 AM – 6:00 PM</td></tr>
+        <tr data-day="4"><td>Thursday</td><td>9:00 AM – 6:00 PM</td></tr>
+        <tr data-day="5"><td>Friday</td><td>9:00 AM – 7:00 PM</td></tr>
+        <tr data-day="6"><td>Saturday</td><td>9:00 AM – 6:00 PM</td></tr>
+        <tr data-day="0"><td>Sunday</td><td>10:00 AM – 4:00 PM</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Rusty Razor Marton &middot; Marton Estate Square, Middlesbrough &middot; <a href="tel:+447583695215">07583 695215</a>
+</footer>
+
+<script>
+  var hours = {0:[10,16],1:[9,18],2:[9,18],3:[9,18],4:[9,18],5:[9,19],6:[9,18]};
+  var now = new Date();
+  var day = now.getDay();
+  var hour = now.getHours() + now.getMinutes()/60;
+  var range = hours[day];
+  var isOpen = hour >= range[0] && hour < range[1];
+  var dot = document.getElementById('status-dot');
+  var text = document.getElementById('status-text');
+  if(isOpen){
+    text.innerHTML = '<span class="dot" id="status-dot"></span><b>Open now</b>, closes ' + range[1] + ':00';
+  } else {
+    text.innerHTML = '<span class="dot closed" id="status-dot"></span><b>Closed</b>, opens ' + range[0] + ':00';
+  }
+  document.querySelectorAll('#hours-table tr').forEach(function(r){
+    if(parseInt(r.getAttribute('data-day')) === day){ r.classList.add('today'); }
+  });
+</script>
+
+</body>
+</html>
